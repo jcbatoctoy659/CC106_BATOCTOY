@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultimate Couple Love System 💖</title>
+<style>
+body {
+    margin:0;
+    font-family:'Poppins', sans-serif;
+    background: linear-gradient(135deg,#ffe6f2,#ff99cc);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+    position:relative;
+}
+#app {
+    background: rgba(255, 240, 245, 0.95);
+    width:480px;
+    border-radius:25px;
+    padding:30px;
+    box-shadow:0 0 70px rgba(255,105,180,0.7);
+    text-align:center;
+    position:relative;
+}
+h1 { color:#ff3399; text-shadow:1px 1px #ff99cc; margin-bottom:20px;}
+input {
+    width:80%; padding:10px; margin:8px 0; border-radius:12px; 
+    border:1px solid #ff99cc; outline:none;
+}
+button {
+    background: linear-gradient(135deg,#ff66b2,#ff33aa);
+    border:none; padding:12px 25px; color:white;
+    border-radius:12px; font-weight:bold; cursor:pointer;
+    margin:8px; transition: transform 0.2s, box-shadow 0.2s;
+}
+button:hover { transform: scale(1.1); box-shadow:0 0 25px #ff33aa; }
+
+#scoreBar { background:#ffcce6; border-radius:20px; overflow:hidden; height:30px; margin:15px 0; position:relative; }
+#scoreFill { background:#ff3399; height:100%; width:0%; transition: width 0.7s; }
+
+.badge { background: gold; color: #ff3399; padding:5px 12px; border-radius:15px; font-weight:bold; margin:3px; display:inline-block; }
+#loveText { font-size:18px; color:#ff0066; font-weight:bold; margin:10px 0;}
+
+.heartBg {
+    position:absolute; width:15px; height:15px; background:red; border-radius:50%;
+    opacity:0.8; animation: floatUp linear infinite;
+}
+@keyframes floatUp{
+    0%{transform:translateY(0) rotate(0deg); opacity:1;}
+    100%{transform:translateY(-600px) rotate(360deg); opacity:0;}
+}
+.confetti {
+    position:absolute; width:10px; height:10px; background:gold; opacity:0.9; border-radius:50%;
+    animation: fall 2s linear forwards;
+}
+@keyframes fall{
+    0%{transform:translateY(0) rotate(0deg);}
+    100%{transform:translateY(500px) rotate(720deg); opacity:0;}
+}
+</style>
+</head>
+<body>
+<div id="app">
+    <h1>💖 Ultimate Couple Love System 💖</h1>
+    
+    <h2>Enter Your Names</h2>
+    <input type="text" id="name1" placeholder="Your Name">
+    <input type="text" id="name2" placeholder="Partner's Name">
+    <button onclick="calculateLove()">💗 Check Love 💗</button>
+
+    <h2>Love Meter</h2>
+    <div id="scoreBar"><div id="scoreFill"></div></div>
+    <div id="badges"></div>
+    <p id="loveText"></p>
+
+    <h2>Mood Tracker</h2>
+    <select id="moodSelect">
+        <option value="😊 Happy">😊 Happy</option>
+        <option value="😢 Sad">😢 Sad</option>
+        <option value="😍 Excited">😍 Excited</option>
+        <option value="😴 Tired">😴 Tired</option>
+    </select>
+    <button onclick="updateMood()">Set Mood</button>
+    <p id="moodDisplay">Current Mood: 😍 Excited</p>
+</div>
+
+<script>
+// Floating hearts animation
+function spawnHearts(){
+    const heart = document.createElement('div');
+    heart.className='heartBg';
+    heart.style.left = Math.random()*window.innerWidth+'px';
+    heart.style.background = `hsl(${Math.random()*360},70%,60%)`;
+    heart.style.animationDuration = (3+Math.random()*3)+'s';
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+}
+setInterval(spawnHearts,300);
+
+// Love Meter
+let loveScore=0;
+function calculateLove(){
+    const name1 = document.getElementById('name1').value.trim();
+    const name2 = document.getElementById('name2').value.trim();
+    if(name1 === '' || name2 === ''){
+        alert('Please enter both names!');
+        return;
+    }
+
+    // Deterministic score based on names
+    const combined = name1.toLowerCase()+name2.toLowerCase();
+    let hash = 0;
+    for(let i=0;i<combined.length;i++){
+        hash += combined.charCodeAt(i);
+    }
+    loveScore = (hash % 101); // 0-100%
+
+    document.getElementById('scoreFill').style.width = loveScore+'%';
+    document.getElementById('loveText').innerText = `${name1} ❤️ ${name2} = ${loveScore}% Love!`;
+    checkBadges();
+    if(loveScore === 100) launchConfetti();
+}
+
+function checkBadges(){
+    const badges = document.getElementById('badges');
+    badges.innerHTML='';
+    if(loveScore>=25) badges.innerHTML += '<span class="badge">💌 Sweet Start</span>';
+    if(loveScore>=50) badges.innerHTML += '<span class="badge">💖 Love Rising</span>';
+    if(loveScore>=75) badges.innerHTML += '<span class="badge">💘 True Love</span>';
+    if(loveScore>=100) badges.innerHTML += '<span class="badge">💎 Soulmates</span>';
+}
+
+// Mood Tracker
+function updateMood(){
+    const mood = document.getElementById('moodSelect').value;
+    document.getElementById('moodDisplay').innerText = `Current Mood: ${mood}`;
+}
+
+// Confetti effect
+function launchConfetti(){
+    for(let i=0;i<100;i++){
+        const confetti = document.createElement('div');
+        confetti.className='confetti';
+        confetti.style.left = Math.random()*window.innerWidth+'px';
+        confetti.style.background = `hsl(${Math.random()*360},70%,60%)`;
+        document.body.appendChild(confetti);
+        setTimeout(()=>confetti.remove(),2000);
+    }
+}
+</script>
+</body>
+</html>
